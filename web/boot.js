@@ -10,8 +10,9 @@
  * - only then loads the interface scripts (music, tutorial, layout, app);
  * - offers window.FCBackend.request(url, options), which app.js calls instead
  *   of fetch(): the request goes to the worker and the answer comes back;
- * - asks the worker to record the game in progress when the page is hidden,
- *   and asks the browser to keep the saved data.
+ * - asks the worker to record the game in progress when the page is hidden.
+ *   It does not ask for "persistent" storage: Firefox would show a permission
+ *   question on opening, and saving works without it.
  */
 (() => {
   "use strict";
@@ -74,7 +75,6 @@
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") worker.postMessage({ type: "save" });
     });
-    navigator.storage?.persist?.().catch(() => {});
   }
 
   message("Loading FreeCell Coach… The first visit downloads a few megabytes.");
