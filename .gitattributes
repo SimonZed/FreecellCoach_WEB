@@ -1,2 +1,7 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+vendor/** -text
+*.wasm binary
+*.zip binary
+*.db binary
+*.ogg binary
+*.png binary
